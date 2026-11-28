@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Treo Thiên Trần</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+    body{min-height:100vh;background:#090b10 url('https://i.postimg.cc/8CGgb6R9/4169c935883c5feb785a9b7719a18669.gif') center/cover fixed;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle,rgba(10,12,18,.56),rgba(5,7,12,.85));z-index:0}
+    @keyframes ttRun{0%{transform:translateX(100vw);opacity:0}10%,90%{opacity:1}100%{transform:translateX(-100%);opacity:0}}
+    .marquee-wrap{position:fixed;top:18px;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:20}
+    .marquee-text{display:inline-block;white-space:nowrap;font-size:22px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#fffbeb;padding:6px 22px;border-radius:999px;background:linear-gradient(90deg,rgba(249,115,22,.35),rgba(234,179,8,.38));border:1px solid rgba(253,224,71,.45);backdrop-filter:blur(8px);text-shadow:0 2px 16px rgba(251,146,60,.9);animation:ttRun 4s linear infinite}
+    .panel{position:relative;z-index:10;width:100%;max-width:610px;background:rgba(15,18,28,.86);border:1px solid rgba(251,146,60,.42);border-radius:22px;padding:26px 24px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.82),0 0 32px rgba(249,115,22,.25)}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f97316,#facc15);color:#090d16;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+    .title{font-size:19px;font-weight:800;color:#fffbeb}.subtitle{font-size:12px;color:#fbbf24;font-weight:600}
+    .badge{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(251,146,60,.18);color:#fdba74;border:1px solid rgba(251,146,60,.4)}
+    .mode-switch,.row-2,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mode-switch{margin-bottom:14px}.actions{margin-top:16px}
+    .mode-btn{padding:11px 14px;border-radius:12px;font-size:13px;font-weight:800;background:rgba(9,12,20,.78);color:#cbd5e1;border:1px solid rgba(255,255,255,.14);cursor:pointer}
+    .mode-btn.active{background:linear-gradient(135deg,#f97316,#facc15);color:#090d16;border-color:transparent}
+    .field{margin-bottom:14px}
+    .field label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#e2e8f0;margin-bottom:6px}
+    .field label span.hint{font-weight:500;color:#94a3b8;font-size:11.5px}
+    input[type="text"],input[type="number"],textarea{width:100%;background:rgba(9,12,20,.78);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:13.5px;outline:none}
+    input:focus,textarea:focus{border-color:#fb923c;box-shadow:0 0 0 3px rgba(251,146,60,.18)}
+    textarea{resize:vertical;min-height:74px}
+    .file-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(9,12,20,.78);border:1px dashed rgba(251,146,60,.5);border-radius:12px;padding:10px 13px}
+    input[type="file"]{color:#cbd5e1;font-size:12.5px;width:100%}
+    .file-count{white-space:nowrap;font-size:12px;font-weight:800;color:#4ade80}
+    button{border:none;border-radius:13px;padding:12px 16px;font-size:13.5px;font-weight:800;cursor:pointer}
+    button:active{transform:scale(.98)}
+    #btnStart{background:linear-gradient(135deg,#f97316,#facc15);color:#090d16;box-shadow:0 8px 24px rgba(249,115,22,.42)}
+    #btnStop{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .stats{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.04);font-size:12px;color:#cbd5e1}
+    .stats strong{color:#fbbf24}
+    .log-box{margin-top:11px;height:155px;overflow-y:auto;background:rgba(6,8,14,.85);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.5;color:#cbd5e1}
+    .log-ok{color:#4ade80}.log-err{color:#f87171}.log-warn{color:#facc15}.log-info{color:#38bdf8}
+  </style>
+</head>
+<body>
+  <div class="marquee-wrap"><div class="marquee-text">THIÊN TRẦN COMEBACK</div></div>
+  <div class="panel">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">TT</div>
+        <div><div class="title">Tool Treo Thiên Trần</div><div class="subtitle">Treo / Nhây Siêu Tốc &amp; Chống Đứng</div></div>
+      </div>
+      <div class="badge" id="statusBadge">SẴN SÀNG</div>
+    </div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnModeTreo">TAB TREO</button>
+      <button type="button" class="mode-btn" id="btnModeNhay">TAB NHÂY (.TXT)</button>
+    </div>
+    <div class="field" id="treoField">
+      <label><span>1. Nhập câu cần treo</span><span class="hint">Mỗi dòng 1 câu; hết tự lặp lại</span></label>
+      <textarea id="messageInput" placeholder="Nhập câu cần treo (mỗi dòng 1 câu; hết tự lặp lại)..."></textarea>
+    </div>
+    <div class="field" id="nhayFileField" style="display:none">
+      <label><span>1. File .txt chứa câu để nhây</span><span class="hint">Mỗi dòng 1 câu; hết tự lặp lại</span></label>
+      <div class="file-box"><input type="file" id="nhayFile" accept=".txt" /><span class="file-count" id="nhayCount">0 câu</span></div>
+    </div>
+    <div class="field">
+      <label><span>2. File .txt chứa Token</span><span class="hint">Mỗi dòng 1 token, có nhiêu log bấy nhiêu</span></label>
+      <div class="file-box"><input type="file" id="tokenFile" accept=".txt" /><span class="file-count" id="tokenCount">0 token</span></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label><span>3. ID Kênh cần treo</span></label><input type="text" id="channelIdInput" placeholder="Ví dụ: 123456789012345678" /></div>
+      <div class="field"><label><span>4. Link Box để treo</span></label><input type="text" id="boxLinkInput" placeholder="https://discord.com/channels/..." /></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label><span>Tốc độ gửi (ms)</span><span class="hint">Siêu nhanh: 0 - 50ms</span></label><input type="number" id="delayInput" value="20" min="0" max="60000" /></div>
+      <div class="field"><label><span>Số luồng / 1 Token</span><span class="hint">Bắn song song 1 - 5 luồng</span></label><input type="number" id="threadsInput" value="3" min="1" max="5" /></div>
+    </div>
+    <div class="actions">
+      <button id="btnStart">BẮT ĐẦU TREO</button>
+      <button id="btnStop" disabled>DỪNG LẠI</button>
+    </div>
+    <div class="stats">
+      <span>Token chạy: <strong id="activeTokens">0</strong></span>
+      <span>Đã gửi: <strong id="sentCount">0</strong></span>
+      <span>Chống đứng / Hồi: <strong id="errCount">0</strong></span>
+    </div>
+    <div class="log-box" id="logBox"></div>
+  </div>
+  <script>
+const $=i=>document.getElementById(i),sl=m=>new Promise(r=>setTimeout(r,m)),
+e={msg:$('messageInput'),tf:$('treoField'),nf:$('nhayFileField'),nfile:$('nhayFile'),nc:$('nhayCount'),file:$('tokenFile'),tc:$('tokenCount'),ch:$('channelIdInput'),box:$('boxLinkInput'),dl:$('delayInput'),th:$('threadsInput'),go:$('btnStart'),sp:$('btnStop'),mt:$('btnModeTreo'),mn:$('btnModeNhay'),bd:$('statusBadge'),at:$('activeTokens'),sn:$('sentCount'),er:$('errCount'),lg:$('logBox')};
+let toks=[],nhayLs=[],run=0,md='treo',okN=0,rcN=0,wAct=0,wd=null;
+const log=(t,c='')=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=`[${new Date().toLocaleTimeString('vi-VN')}] ${t}`;e.lg.append(d);e.lg.children.length>140&&e.lg.firstChild.remove();e.lg.scrollTop=e.lg.scrollHeight};
+const setM=m=>{md=m;const n=m==='nhay';e.mt.classList.toggle('active',!n);e.mn.classList.toggle('active',n);e.tf.style.display=n?'none':'block';e.nf.style.display=n?'block':'none';e.go.textContent=n?'BẮT ĐẦU NHÂY':'BẮT ĐẦU TREO'};
+e.mt.onclick=()=>setM('treo');e.mn.onclick=()=>setM('nhay');
+const rdTxt=(inp,cb)=>{const f=inp.files[0];if(!f)return cb([],null);const r=new FileReader();r.onload=x=>cb((x.target.result||'').split(/\r?\n/).map(s=>s.trim().replace(/^["']|["']$/g,'')).filter(Boolean),f.name);r.readAsText(f,'UTF-8')};
+e.nfile.onchange=()=>rdTxt(e.nfile,(a,fn)=>{nhayLs=a;e.nc.textContent=`${a.length} câu`;fn&&log(`Nạp ${a.length} câu nhây từ ${fn}`,'log-info')});
+e.file.onchange=()=>rdTxt(e.file,(a,fn)=>{toks=[...new Set(a)];e.tc.textContent=`${toks.length} token`;fn&&log(`Nạp ${toks.length} token từ ${fn}`,'log-info')});
+const chId=()=>{const v=e.ch.value.trim();if(/^\d{15,22}$/.test(v))return v;const m=e.box.value.trim().match(/discord(?:app)?\.com\/channels\/(?:@me|\d+)\/(\d{15,22})/i);return m?(e.ch.value=m[1],m[1]):v};
+e.box.oninput=()=>!e.ch.value.trim()&&chId();
+const sf=()=>(((BigInt(Date.now())-1420070400000n)<<22n)|BigInt(Math.random()*4194304|0)).toString();
+const hit=(u,o,ms=4200)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);return fetch(u,{...o,signal:a.signal,keepalive:true}).finally(()=>clearTimeout(t))};
+const chk=async(tk,i)=>{try{const r=await hit('https://discord.com/api/v9/users/@me',{headers:{Authorization:tk}});if(r.ok){const u=await r.json();return log(`[Token #${i+1}] OK: ${u.username}`,'log-ok'),1}return log(`[Token #${i+1}] Lỗi HTTP ${r.status}`,'log-err'),0}catch{return log(`[Token #${i+1}] Lỗi mạng/CORS`,'log-err'),0}};
+const bump=()=>{rcN++;e.er.textContent=rcN};
+async function runTk(tk,i,c,ls,dl,th,m){
+  if(!await chk(tk,i)||!run)return;
+  e.at.textContent=++wAct;
+  const s={cd:0,k:i,cy:0,er:0,ax:0,bt:Date.now()};
+  wd??=setInterval(()=>{if(!run)return;const t=Date.now();if(s.cd>t+1200)s.cd=t+900,bump();if(t-s.bt>2200)s.cd=s.er=0,s.bt=t,bump(),log('[Chống stun] Hồi luồng ngay','log-warn')},350);
+  const wk=async w=>{
+    w&&await sl(w*8);
+    while(run){
+      s.bt=Date.now();
+      if(s.cd>s.bt){await sl(Math.min(s.cd-s.bt,350));continue}
+      const p=s.k++,sl0=p%ls.length;
+      if(!sl0&&p&&!w){s.cy++;log(`[#${i+1}] Hết ${ls.length} câu -> lặp #${s.cy+1}`,'log-info')}
+      const base=ls[sl0];
+      const content=s.ax?`${base} \u200b${Math.random().toString(36).slice(2,5)}`:base;
+      try{
+        const r=await hit(`https://discord.com/api/v9/channels/${c}/messages`,{method:'POST',headers:{Authorization:tk,'Content-Type':'application/json'},body:JSON.stringify({content,nonce:sf(),tts:false})});
+        s.bt=Date.now();if(!run)break;
+        if(r.ok){s.er=0;e.sn.textContent=++okN;(okN<=20||okN%6===0)&&log(`[#${i+1}][${m.toUpperCase()}] #${okN}: ${base}`,'log-ok');const rm=r.headers.get('x-ratelimit-remaining'),rs=+r.headers.get('x-ratelimit-reset-after')||0;rm==='0'&&rs>0&&(s.cd=Date.now()+Math.min(800,rs*1000|0))}
+        else if(r.status===429){bump();const d=await r.json().catch(()=>({}));const sec=+d.retry_after||+r.headers.get('retry-after')||.35;s.cd=Date.now()+Math.min(800,Math.max(70,sec*1000|0));continue}
+        else if(r.status===401){log(`[#${i+1}] Hết hạn 401`,'log-err');break}
+        else if(r.status===400){bump();s.ax=1;s.cd=Date.now()+100;continue}
+        else{bump();s.cd=Date.now()+180;continue}
+      }catch{
+        s.bt=Date.now();if(!run)break;bump();s.cd=Date.now()+Math.min(600,100*++s.er);continue
+      }
+      run&&dl>0&&await sl(dl)
+    }
+  };
+  await Promise.all(Array.from({length:th},(_,w)=>wk(w)));
+  e.at.textContent=wAct=Math.max(0,--wAct);
+  !wAct&&wd&&(clearInterval(wd),wd=null)
+}
+e.go.onclick=()=>{
+  const c=chId(),bx=e.box.value.trim(),dl=Math.max(0,+e.dl.value||0),th=Math.min(5,Math.max(1,+e.th.value||3));
+  const ls=md==='nhay'?nhayLs:e.msg.value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!ls.length)return alert(md==='nhay'?'Chọn file .txt chứa câu để nhây!':'Nhập câu cần treo!');
+  if(!toks.length)return alert('Chọn file .txt chứa token!');
+  if(!c||!bx)return alert('Nhập đủ ID kênh và Link box!');
+  run=1;e.go.disabled=1;e.sp.disabled=0;e.bd.textContent=md==='nhay'?'ĐANG NHÂY TỐC ĐỘ':'ĐANG TREO LẶP';
+  log(`[${md.toUpperCase()}] ${ls.length} câu | ${toks.length} token x ${th} luồng (${dl}ms)`,'log-info');
+  toks.forEach((tk,i)=>runTk(tk,i,c,ls,dl,th,md))
+};
+e.sp.onclick=()=>{run=0;wd&&(clearInterval(wd),wd=null);e.go.disabled=0;e.sp.disabled=1;e.bd.textContent='ĐÃ DỪNG';log('Đã dừng toàn bộ luồng.','log-err')};
+</script></body></html>
